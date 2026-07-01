@@ -9,6 +9,7 @@ class User(db.Model, UserMixin):
     email = db.Column(db.String(150), unique=True, nullable=False)
     username = db.Column(db.String(150), nullable=False)
     password_hash = db.Column(db.String(150), nullable=False)
+    is_admin = db.Column(db.Boolean, default=False, nullable=False)
     date_created = db.Column(db.DateTime, default=datetime.now)
 
 
@@ -29,7 +30,7 @@ class User(db.Model, UserMixin):
         return check_password_hash(self.password_hash, password=password)
     
     def __repr__(self):
-        return f'<User {self.username, self.id, self.password}>'
+        return f'<User {self.username} id={self.id}>'
     
     def __str__(self):
         return f'<User {self.id}>'
@@ -43,9 +44,9 @@ class Cars(db.Model):
     year = db.Column(db.Integer, nullable=False)
     current_price = db.Column(db.Float, nullable=True)
     previous_price = db.Column(db.Float, nullable=True)
-    in_stock = db.Column(db.Integer, default=True)
+    in_stock = db.Column(db.Integer, default=1)
     product_image = db.Column(db.String(1500), nullable=True)
-    discount_sale = db.Column(db.Boolean, default=True)
+    discount_sale = db.Column(db.Boolean, default=False)
     date_created = db.Column(db.DateTime, default=datetime.now)
     exterior_color = db.Column(db.String(150), nullable=True)
     interior_color = db.Column(db.String(150), nullable=True)
@@ -60,7 +61,7 @@ class Cars(db.Model):
     orders = db.relationship('Orders', backref='car', lazy=True)
     
     def __repr__(self):
-        return f'<Car {self.make, self.model, self.year, self.current_price}>'
+        return f'<Car {self.name} id={self.id} year={self.year}>'
     
     def __str__(self):
         return f'<Car {self.id}>'

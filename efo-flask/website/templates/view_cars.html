@@ -12,7 +12,7 @@
             {% for car in cars %}
             <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
                 <div class="card">
-                    <img src="{{ car.product_image }}" class="card-img-top" alt="{{ car.name }}" style="height: 200px; object-fit: cover;">
+                    <img src="{{ car.product_image | media_url }}" class="card-img-top" alt="{{ car.name }}" style="height: 200px; object-fit: cover;">
                     <div class="card-body">
                         <h5 class="card-title">{{ car.name }}</h5>
                         <p class="card-text">
@@ -28,8 +28,9 @@
                           <strong>In Stock:</strong> {{ car.in_stock if car.in_stock else 'No' }}<br>
                           <strong>Discount:</strong> {{ car.discount_sale if car.discount_sale else 'None' }}
                       </p>
-                        <a href="/edit-car/{{ car.id }}" class="btn btn-primary">Update</a>
-                        <form action="/delete-car/{{ car.id }}" method="POST">
+                        <a href="{{ url_for('admin.edit_car', id=car.id) }}" class="btn btn-primary">Update</a>
+                        <form action="{{ url_for('admin.delete_car', id=car.id) }}" method="POST" class="d-inline">
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                           <button type="submit" class="btn btn-danger">Delete</button>
                       </form>
                     </div>

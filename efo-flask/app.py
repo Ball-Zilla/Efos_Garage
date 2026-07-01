@@ -1,6 +1,9 @@
-from website import create_app  # Import the create_app function from the website package (__init__.py)
+import os
+
+from website import create_app
 
 app = create_app()
 
 if __name__ == '__main__':
-    app.run(debug=True)  # Run the app in debug mode on port 5000
+    debug = os.environ.get('FLASK_DEBUG', 'true').lower() == 'true'
+    app.run(debug=debug)

@@ -1,105 +1,160 @@
 {% extends 'base.html' %}
 
-{% block title %} HomePage {% endblock %} 
+{% block title %} Home {% endblock %} 
 
 {% block content %}
 
-<div class="row p-2">
-  <div class="col-md-12">
-    <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <img src="{{ url_for('static', filename='images/img_1.jpg') }}" class="d-block w-100" alt="...">
-        </div>
-        <div class="carousel-item">
-          <img src="{{ url_for('static', filename='images/img_2.jpg') }}" class="d-block w-100" alt="...">
-        </div>
-        <div class="carousel-item">
-          <img src="{{ url_for('static', filename='images/img_3.jpg') }}" class="d-block w-100" alt="...">
-        </div>
+<!-- Hero Carousel -->
+<div class="mb-5">
+  <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="{{ url_for('static', filename='images/img_1.jpg') }}" class="d-block w-100" alt="Featured car 1">
       </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
+      <div class="carousel-item">
+        <img src="{{ url_for('static', filename='images/img_2.jpg') }}" class="d-block w-100" alt="Featured car 2">
+      </div>
+      <div class="carousel-item">
+        <img src="{{ url_for('static', filename='images/img_3.jpg') }}" class="d-block w-100" alt="Featured car 3">
+      </div>
     </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
   </div>
 </div>
-<div class="row p-2">
-  <div class="col-md-12">
-    <h2 class="text-center">Welcome to Efo's Garage</h2>
-  </div>
-<div class="text-center">
 
-  <a href="/view-cars"  class="btn btn-outline-primary text-center">Browse Cars</a>
-</div>
-<div class="row p-2">
+<!-- Welcome Section -->
+<div class="row mb-5 text-center">
   <div class="col-md-12">
-    <h2 class="text-center">Top Cars</h2>
+    <h1 class="mb-3">Welcome to Efo's Garage</h1>
+    <p class="lead text-muted mb-4">Find your perfect vehicle from our curated collection of quality cars</p>
+    <a href="/view-cars" class="btn btn-primary btn-lg">
+      <i class="fas fa-search me-2"></i>Browse All Cars
+    </a>
+  </div>
+</div>
+
+<!-- Featured Cars Section -->
+<div class="row mb-5">
+  <div class="col-md-12 text-center mb-4">
+    <h2>
+      <i class="fas fa-star me-2" style="color: #f59e0b;"></i>Featured Vehicles
+    </h2>
   </div>
   
-<div class="container">
-  <div class="row">
-    {% for car in cars %}
-    <div class="col-md-4">
-      <div class="card" style="width: 18rem;">
-        <img src="{{ car.product_image }}" class="card-img-top" alt="...">
-        <div class="card-body">
-          <h5 class="card-title text-center">{{ car.name }}</h5>  
-          <p class="card-text">
-            <strong>Exterior Color:</strong> {{ car.exterior_color if car.exterior_color else 'N/A' }}<br>
-            <strong>Interior Color:</strong> {{ car.interior_color if car.interior_color else 'N/A' }}<br>
-            <strong>Engine:</strong> {{ car.engine if car.engine else 'N/A' }}<br>
-            <!-- <strong>Mileage:</strong> {{ car.mileage if car.mileage else 'N/A' }}<br>
-            <strong>Fuel Type:</strong> {{ car.fuel_type if car.fuel_type else 'N/A' }}<br>
-            <strong>Transmission:</strong> {{ car.transmission if car.transmission else 'N/A' }}<br>
-            <strong>Year:</strong> {{ car.year }}<br>
-            <strong>VIN:</strong> {{ car.vin_number if car.vin_number else 'N/A' }}<br> -->
-            <strong>Price:</strong> ${{ car.current_price }} <del>${{ car.previous_price }}</del><br>
-            <strong>In Stock:</strong> {{ car.in_stock if car.in_stock else 'No' }}<br>
-            <!-- <strong>Discount:</strong> {{ car.discount_sale if car.discount_sale else 'None' }} -->
-        </p>
-          <div class="text-center">
-            <a href="/car/{{ car.id }}" class="btn btn-primary ">Details</a>
-            <a href="/add-to-cart/{{ car.id }}" class="btn btn-primary ">Add to Cart</a>
-          </div>
-        </div>
+  {% for car in cars %}
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card h-100 slide-up">
+      <div class="position-relative">
+        <img src="{{ car.product_image | media_url }}" class="card-img-top" alt="{{ car.name }}">
+        {% if car.discount_sale %}
+        <span class="badge bg-danger position-absolute top-0 end-0 m-2" style="z-index: 1;">SALE</span>
+        {% endif %}
       </div>
-    </div>
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ car.name }}</h5>
+        
+        <div class="car-specs mb-3">
+          <div class="spec-row mb-2">
+            <small class="text-muted"><i class="fas fa-calendar me-2"></i>Year:</small>
+            <small class="fw-semibold">{{ car.year }}</small>
+          </div>
+          {% if car.exterior_color %}
+          <div class="spec-row mb-2">
+            <small class="text-muted"><i class="fas fa-palette me-2"></i>Color:</small>
+            <small class="fw-semibold">{{ car.exterior_color }}</small>
+          </div>
+          {% endif %}
+          {% if car.engine %}
+          <div class="spec-row mb-2">
+            <small class="text-muted"><i class="fas fa-cog me-2"></i>Engine:</small>
+            <small class="fw-semibold">{{ car.engine }}</small>
+          </div>
+          {% endif %}
+        </div>
 
-    {% endfor %}
-    <!-- <div class="col-md-4">
-      <div class="card" style="width: 18rem;">
-        <img src="{{ url_for('static', filename='images/img_5.jpg') }}" class="card-img-top" alt="...">
-        <div class="card-body">
-          <h5 class="card-title
-          text-center">Audi RSQ8</h5>
-          <p class="card-text">The Audi RS Q8 is a high-performance luxury SUV that blends the practicality of an SUV with the dynamic capabilities of a sports car. Equipped with a 4.0-liter V8 twin-turbocharged engine, it delivers an impressive 591 horsepower, allowing it to accelerate from 0 to 60 mph in just 3.7 seconds.</p>
-          <div class="text-center">
-            <a href="#" class="btn btn-primary ">Details</a>
+        <div class="price-section mb-3 mt-auto">
+          <div class="d-flex align-items-baseline gap-2">
+            <span class="h5 mb-0 text-primary">${{ car.current_price }}</span>
+            {% if car.previous_price %}
+            <del class="text-muted small">${{ car.previous_price }}</del>
+            {% endif %}
           </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <a href="/car/{{ car.id }}" class="btn btn-outline-primary btn-sm">
+            <i class="fas fa-eye me-2"></i>View Details
+          </a>
+          <a href="/add-to-cart/{{ car.id }}" class="btn btn-primary btn-sm">
+            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+          </a>
         </div>
       </div>
     </div>
-    <div class="col-md-4">
-      <div class="card" style="width: 18rem;">
-        <img src="{{ url_for('static', filename='images/img_6.jpg') }}" class="card-img-top" alt="...">
-        <div class="card-body">
-          <h5 class="card-title text-center">Acura RDX</h5>
-          <p class="card-text">The Acura RDX is a luxury compact SUV that combines sporty performance with a refined, tech-forward interior. Powered by a 2.0-liter turbocharged engine producing 272 horsepower, the RDX offers a responsive and engaging driving experience. Its All-Wheel Drive™ system makes it an ideal drivers' car.</p>
-          <div class="text-center">
-            <a href="#" class="btn btn-primary ">Details</a>
-          </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Features Section -->
+<div class="row mt-5 mb-5">
+  <div class="col-md-12 text-center mb-4">
+    <h2>Why Choose Us?</h2>
+  </div>
+  
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card text-center h-100">
+      <div class="card-body">
+        <div class="display-4 text-primary mb-3">
+          <i class="fas fa-check-circle"></i>
         </div>
+        <h5 class="card-title">Quality Assured</h5>
+        <p class="card-text text-muted">All vehicles are carefully inspected and certified to meet our high standards.</p>
       </div>
-    </div> -->
+    </div>
+  </div>
+  
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card text-center h-100">
+      <div class="card-body">
+        <div class="display-4 text-primary mb-3">
+          <i class="fas fa-money-bill-wave"></i>
+        </div>
+        <h5 class="card-title">Best Prices</h5>
+        <p class="card-text text-muted">Competitive pricing without compromising on quality or service.</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card text-center h-100">
+      <div class="card-body">
+        <div class="display-4 text-primary mb-3">
+          <i class="fas fa-headset"></i>
+        </div>
+        <h5 class="card-title">Expert Support</h5>
+        <p class="card-text text-muted">Our knowledgeable team is ready to help you find the perfect vehicle.</p>
+      </div>
+    </div>
   </div>
 </div>
-</div>
-</div>
+
+<style>
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
   
-  {% endblock %}
+  .position-relative {
+    position: relative;
+  }
+</style>
+
+{% endblock %}

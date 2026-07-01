@@ -33,7 +33,7 @@ class add_car_form(FlaskForm):
     current_price = DecimalField('Current Price', validators=[DataRequired()])
     previous_price = DecimalField('Previous Price', validators=[DataRequired()])
     in_stock = IntegerField('In Stock')
-    product_image = FileField('Product Picture', validators=[DataRequired(), FileAllowed(['jpg', 'png', 'jpeg'], 'Images only!')])
+    product_image = FileField('Product Picture', validators=[FileAllowed(['jpg', 'png', 'jpeg'], 'Images only!')])
     discount_sale = BooleanField('Discount Sale')
     submit = SubmitField('Add Car')
 
